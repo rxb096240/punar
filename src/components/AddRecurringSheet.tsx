@@ -133,7 +133,7 @@ export function AddRecurringSheet({
           nextDueDate,
           intervalDays,
           intervalMonths,
-          paymentMethod: amount.trim() ? paymentMethod : null,
+          paymentMethod,
           notes: notes.trim() ? notes.trim() : null,
         });
         onClose();
@@ -214,7 +214,7 @@ export function AddRecurringSheet({
         </>
       )}
 
-      {isEditing && amount.trim() && (
+      {isEditing && (
         <>
           <label htmlFor="rPayment">Payment</label>
           <select id="rPayment" value={paymentMethod} onChange={(e) => setPaymentMethod(e.target.value as 'auto' | 'manual')}>
