@@ -77,13 +77,3 @@ export function urgency(days: number): Urgency {
 export function formatDue(dueISO: string): string {
   return parseISO(dueISO).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 }
-
-/** Human-readable cadence, e.g. "monthly", "every 6 months", "every 45 days". */
-export function intervalLabel(intervalDays: number, intervalMonths: number | null): string {
-  if (intervalMonths === 1) return 'monthly';
-  if (intervalMonths === 3) return 'quarterly';
-  if (intervalMonths === 6) return 'every 6 months';
-  if (intervalMonths === 12) return 'yearly';
-  if (intervalMonths != null) return `every ${intervalMonths} months`;
-  return `every ${intervalDays} days`;
-}

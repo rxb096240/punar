@@ -9,7 +9,7 @@ import { AddRecurringSheet } from '../components/AddRecurringSheet';
 import { CompleteItemSheet } from '../components/CompleteItemSheet';
 import { TemplatesGrid } from '../components/TemplatesGrid';
 import { RECURRING_TEMPLATES } from '../lib/templates';
-import { daysUntil, urgency, formatDue, intervalLabel, todayISO } from '../lib/dates';
+import { daysUntil, urgency, formatDue, todayISO } from '../lib/dates';
 import { useResponsiveColumns } from '../hooks/useResponsiveColumns';
 import type { Group, IconKey, RecurringItem } from '../lib/types';
 
@@ -119,13 +119,12 @@ export function RecurringPage() {
 
   function renderCard(it: WithDays, icon: IconKey) {
     const amountLabel = it.amount != null ? `$${it.amount.toFixed(2)} · ` : '';
-    const paymentLabel = it.payment_method === 'auto' ? 'autopay' : intervalLabel(it.interval_days, it.interval_months);
     return (
       <DueCard
         key={it.id}
         icon={icon}
         name={it.name}
-        meta={`${amountLabel}due ${formatDue(it.next_due_date)} · ${paymentLabel}`}
+        meta={`${amountLabel}due ${formatDue(it.next_due_date)}${it.payment_method === 'auto' ? ' · autopay' : ''}`}
         days={it.days}
         urgency={urgency(it.days)}
         doneTitle={it.amount != null ? 'Mark paid' : 'Mark done'}
